@@ -115,8 +115,8 @@ The best validation MSE is 0.03648 for RKS and 0.03718 for the MLP, so RKS is sl
 
 For the final test predictions, I refit the selected RKS and MLP settings on train + validation combined (the MLP for the same 236 epochs it took on the original split), then predicted the test rows in their original order. Each file has one prediction per line, no header:
 
-- `rks_test_predictions.csv`
-- `mlp_test_predictions.csv`
+- `rks test predictions.csv`
+- `mlp test predictions.csv`
 
 ### Reproducibility
 

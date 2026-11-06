@@ -207,8 +207,8 @@ for _ in range(best_mlp[2]):
 mlp_final_epochs=best_mlp[2]
 pr=rks_final.predict(Xtest3)
 with torch.no_grad(): pm=mlp_final(torch.tensor(Xtest3,dtype=torch.float32)).numpy()
-pd.DataFrame({'prediction':pr}).to_csv(OUT/'rks_test_predictions.csv',index=False,header=False)
-pd.DataFrame({'prediction':pm}).to_csv(OUT/'mlp_test_predictions.csv',index=False,header=False)
+pd.DataFrame({'prediction':pr}).to_csv(OUT/'rks test predictions.csv',index=False,header=False)
+pd.DataFrame({'prediction':pm}).to_csv(OUT/'mlp test predictions.csv',index=False,header=False)
 # plots: data and both fitted response surfaces
 plt.figure(figsize=(7,5)); sca=plt.scatter(Xtr3[:,0],Xtr3[:,1],c=ytr3,s=14,cmap='viridis');plt.colorbar(sca,label='y');plt.xlabel('x1');plt.ylabel('x2');plt.title('Problem 3: training data');plt.tight_layout();plt.savefig(OUT/'problem3_training_data.png',dpi=180);plt.close()
 def surface(fn,title,name):
