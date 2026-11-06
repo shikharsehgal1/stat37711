@@ -1,0 +1,22 @@
+{
+  "n": 523554,
+  "split_n": {
+    "train": 418843,
+    "validation": 52355,
+    "test": 52356
+  },
+  "target_train_mean": 10.411011695861816,
+  "target_train_sd": 7.742092132568359,
+  "baseline_constant_probability": 0.9955854580355885,
+  "model_validation_gaussian_nll_standardized": -0.32133418321609497,
+  "best_epoch_stopping": 35,
+  "test_prevalence_under_45": 0.9959507983803193,
+  "test_brier_mlp": 0.0027450554497836597,
+  "test_logloss_mlp": 0.02106204907335126,
+  "test_accuracy_mlp_threshold_0_5": 0.9967911987164795,
+  "test_brier_constant_prevalence": 0.004032939059491312,
+  "test_logloss_constant_prevalence": 0.02636461772906464,
+  "test_accuracy_constant_threshold_0_5": 0.9959507983803193,
+  "test_mu_rmse_minutes": 4.030436115757589,
+  "test_sigma_mean_minutes": 3.5843491554260254
+}

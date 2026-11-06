@@ -1,0 +1,92 @@
+{
+  "n": {
+    "train": 600,
+    "validation": 200,
+    "test_unlabeled": 200
+  },
+  "rks_sweep": [
+    {
+      "D": 32,
+      "train_MSE": 0.032530195631281365,
+      "validation_MSE": 0.03647734697951646
+    },
+    {
+      "D": 64,
+      "train_MSE": 0.03191754284185882,
+      "validation_MSE": 0.037698855001399696
+    },
+    {
+      "D": 128,
+      "train_MSE": 0.030587270520324013,
+      "validation_MSE": 0.03796744568599784
+    },
+    {
+      "D": 256,
+      "train_MSE": 0.030112820804809738,
+      "validation_MSE": 0.038552722919015354
+    },
+    {
+      "D": 512,
+      "train_MSE": 0.029580573899763395,
+      "validation_MSE": 0.040683176254767445
+    },
+    {
+      "D": 1024,
+      "train_MSE": 0.029094376012100298,
+      "validation_MSE": 0.043383144076113996
+    }
+  ],
+  "best_rks_D": 32,
+  "mlp_sweep": [
+    {
+      "hidden_units": 8,
+      "epochs": 660,
+      "train_MSE": 0.0407571568502769,
+      "validation_MSE": 0.044521089643239975
+    },
+    {
+      "hidden_units": 16,
+      "epochs": 401,
+      "train_MSE": 0.036260563087571,
+      "validation_MSE": 0.03803912177681923
+    },
+    {
+      "hidden_units": 32,
+      "epochs": 232,
+      "train_MSE": 0.03693974346785906,
+      "validation_MSE": 0.038647666573524475
+    },
+    {
+      "hidden_units": 64,
+      "epochs": 187,
+      "train_MSE": 0.03634010828933825,
+      "validation_MSE": 0.038772378116846085
+    },
+    {
+      "hidden_units": 128,
+      "epochs": 236,
+      "train_MSE": 0.035297305803318295,
+      "validation_MSE": 0.03718304634094238
+    }
+  ],
+  "best_mlp_hidden_units": 128,
+  "selected_validation_MSE": {
+    "RKS": 0.03647734697951646,
+    "MLP": 0.03718304634094238
+  },
+  "test_prediction_rows": {
+    "RKS": 200,
+    "MLP": 200
+  },
+  "refit_MLP_epochs": 236,
+  "rks_parameters": {
+    "sigma": 1.0,
+    "ridge_lambda": 0.01
+  },
+  "mlp_parameters": {
+    "activation": "tanh",
+    "learning_rate": 0.01,
+    "weight_decay": 0.0001,
+    "batch_size": 128
+  }
+}

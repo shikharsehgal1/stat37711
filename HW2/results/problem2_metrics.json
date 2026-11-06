@@ -1,0 +1,68 @@
+{
+  "rows": 397924,
+  "unique_categories": {
+    "StockCode": 3665,
+    "CustomerID": 4339
+  },
+  "splits": {
+    "train": 318339,
+    "validation": 39792,
+    "test": 39793
+  },
+  "quantity_percentiles": {
+    "0.5": 6.0,
+    "0.9": 24.0,
+    "0.95": 36.0,
+    "0.99": 120.0,
+    "0.999": 504.0
+  },
+  "max_quantity": 80995,
+  "loss_target": "log1p(Quantity), squared error",
+  "target_encoding_smoothing": 20.0,
+  "target_encoding_ridge_validation_sweep": [
+    {
+      "alpha": 0.01,
+      "validation_RMSE_log1p": 0.5976897086956633
+    },
+    {
+      "alpha": 0.1,
+      "validation_RMSE_log1p": 0.5976896837643966
+    },
+    {
+      "alpha": 1.0,
+      "validation_RMSE_log1p": 0.5976893596578354
+    },
+    {
+      "alpha": 10.0,
+      "validation_RMSE_log1p": 0.5976861435139729
+    },
+    {
+      "alpha": 100.0,
+      "validation_RMSE_log1p": 0.5976548288365839
+    }
+  ],
+  "selected_ridge_alpha": 100.0,
+  "test_metrics": {
+    "target_encoding_ridge": {
+      "RMSE_log1p": 0.6051764490217139,
+      "MAE_quantity": 7.380998134613037,
+      "R2_log1p": 0.6422163248062134
+    },
+    "embeddings": {
+      "RMSE_log1p": 0.5394509339616105,
+      "MAE_quantity": 6.517758846282959,
+      "R2_log1p": 0.7157107591629028
+    },
+    "embeddings_plus_target_encoding": {
+      "RMSE_log1p": 0.5398941535440267,
+      "MAE_quantity": 6.568103313446045,
+      "R2_log1p": 0.7152434587478638
+    }
+  },
+  "early_stopping": {
+    "embeddings_epoch": 20,
+    "combined_epoch": 20,
+    "embeddings_val_RMSE_log1p": 0.5324808895460765,
+    "combined_val_RMSE_log1p": 0.5323265891616327
+  }
+}
