@@ -1,0 +1,36 @@
+{
+  "n_train": 3428,
+  "n_val": 490,
+  "n_test": 980,
+  "baseline_test_mse": 0.7757230069544568,
+  "KNeighborsRegressor": {
+    "n_param_sets": 496,
+    "best_params": {
+      "n_neighbors": 25,
+      "weights": "distance",
+      "p": 1
+    },
+    "best_val_mse": 0.2987389892437149,
+    "best_test_mse": 0.3685502332747346,
+    "gap_test_minus_val": 0.06981124403101968,
+    "oracle_test_mse": 0.35957227075648485,
+    "rank_of_selected_by_test_mse": 57,
+    "corr_val_test_over_grid": 0.9834085048407066
+  },
+  "RandomForestRegressor": {
+    "n_param_sets": 576,
+    "best_params": {
+      "n_estimators": 150,
+      "max_depth": 30,
+      "min_samples_leaf": 1,
+      "max_features": 0.33,
+      "min_samples_split": 2
+    },
+    "best_val_mse": 0.30094573170692146,
+    "best_test_mse": 0.3501314469888285,
+    "gap_test_minus_val": 0.049185715281907016,
+    "oracle_test_mse": 0.3472662355328427,
+    "rank_of_selected_by_test_mse": 7,
+    "corr_val_test_over_grid": 0.987737128034201
+  }
+}

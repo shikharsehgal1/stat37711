@@ -1,0 +1,94 @@
+{
+  "dset0": {
+    "boosting": [
+      {
+        "n_trees": 1,
+        "train_acc": 0.5742857142857143,
+        "test_acc": 0.5733333333333334,
+        "train_logloss": 0.6540933228595389,
+        "test_logloss": 0.6608686990096675,
+        "cv_acc": 0.5740000000000001
+      },
+      {
+        "n_trees": 10,
+        "train_acc": 0.8514285714285714,
+        "test_acc": 0.7466666666666667,
+        "train_logloss": 0.515840930770776,
+        "test_logloss": 0.5676796013060547,
+        "cv_acc": 0.74
+      },
+      {
+        "n_trees": 100,
+        "train_acc": 0.9942857142857143,
+        "test_acc": 0.8466666666666667,
+        "train_logloss": 0.13733425313384065,
+        "test_logloss": 0.3969424362183693,
+        "cv_acc": 0.828
+      },
+      {
+        "n_trees": 300,
+        "train_acc": 1.0,
+        "test_acc": 0.84,
+        "train_logloss": 0.021440823890732808,
+        "test_logloss": 0.45407818584335835,
+        "cv_acc": 0.8379999999999999
+      },
+      {
+        "n_trees": 1000,
+        "train_acc": 1.0,
+        "test_acc": 0.8533333333333334,
+        "train_logloss": 9.82986634612547e-05,
+        "test_logloss": 0.876324923851012,
+        "cv_acc": 0.8320000000000001
+      }
+    ],
+    "logistic_test_acc": 0.6866666666666666,
+    "logistic_cv_acc": 0.6420000000000001
+  },
+  "dset1": {
+    "boosting": [
+      {
+        "n_trees": 1,
+        "train_acc": 0.7514285714285714,
+        "test_acc": 0.68,
+        "train_logloss": 0.6359153825556955,
+        "test_logloss": 0.653116280797889,
+        "cv_acc": 0.68
+      },
+      {
+        "n_trees": 10,
+        "train_acc": 0.8828571428571429,
+        "test_acc": 0.78,
+        "train_logloss": 0.3961460579961342,
+        "test_logloss": 0.4923093021287665,
+        "cv_acc": 0.7959999999999999
+      },
+      {
+        "n_trees": 100,
+        "train_acc": 0.9942857142857143,
+        "test_acc": 0.7933333333333333,
+        "train_logloss": 0.09122629005775378,
+        "test_logloss": 0.419279635451592,
+        "cv_acc": 0.804
+      },
+      {
+        "n_trees": 300,
+        "train_acc": 1.0,
+        "test_acc": 0.8,
+        "train_logloss": 0.014194701371897397,
+        "test_logloss": 0.5232429337716805,
+        "cv_acc": 0.7979999999999999
+      },
+      {
+        "n_trees": 1000,
+        "train_acc": 1.0,
+        "test_acc": 0.7866666666666666,
+        "train_logloss": 4.702336705148653e-05,
+        "test_logloss": 1.0351711439021578,
+        "cv_acc": 0.792
+      }
+    ],
+    "logistic_test_acc": 0.7933333333333333,
+    "logistic_cv_acc": 0.8240000000000001
+  }
+}
