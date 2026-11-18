@@ -70,7 +70,7 @@ The bound depends on \(l\) and \(k\) but not on \(n\). The training set size aff
 
 ### (c) Wine quality: train / validation / test
 
-**Data and split.** The provided `winequality-white.csv` wasn't in my homework folder, so I used the white wine file from the UCI wine quality dataset (4,898 rows, 11 physicochemical features, `quality` as the target). I made a seeded random 70/10/20 split: first 20% held out as test, then 1/8 of the remainder as validation, giving 3,428 train / 490 validation / 980 test rows. Everything is fit on train only, and the loss is MSE.
+**Data and split.** I used `winequality-white.csv` from the UCI wine quality dataset (4,898 rows, 11 physicochemical features, `quality` as the target). I made a seeded random 70/10/20 split: first 20% held out as test, then 1/8 of the remainder as validation, giving 3,428 train / 490 validation / 980 test rows. Everything is fit on train only, and the loss is MSE.
 
 **Models and grids.** I picked `KNeighborsRegressor` and `RandomForestRegressor`. Both grids have more parameter sets than the 490 validation points.
 
