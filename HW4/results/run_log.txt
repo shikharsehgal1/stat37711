@@ -1,0 +1,24 @@
+=== Problem 3 ===
+Features most correlated with Z: {'race_Other': np.float64(0.809), 'race_White': np.float64(-0.688), 'race_Black': np.float64(-0.162), 'race_Asian-Pac-Islander': np.float64(-0.088), 'race_Amer-Indian-Eskimo': np.float64(-0.052), 'native-country_Poland': np.float64(-0.012)}
+
+Sensitive attribute: Z (also dropped: nothing)
+  test P(Y=1|Z=1)=0.036, P(Y=1|Z=0)=0.295
+  FTU                    acc=0.8448  DP=-0.1651  EO=-0.1791  PP=-0.2425
+  f_inv                  acc=0.8347  DP=+0.0005  EO=+0.0636  PP=-0.1497
+  f_with_z (reference)   acc=0.8548  DP=-0.2559  EO=-0.3014  PP=-0.2950
+
+Sensitive attribute: sex (also dropped: ['Z'])
+  test P(Y=1|sex=1)=0.110, P(Y=1|sex=0)=0.192
+  FTU                    acc=0.8448  DP=-0.0574  EO=-0.0714  PP=-0.0709
+  f_inv                  acc=0.8448  DP=-0.0558  EO=-0.0695  PP=-0.0698
+  f_with_z (reference)   acc=0.8448  DP=-0.0593  EO=-0.0747  PP=-0.0718
+
+=== Problem 2 ===
+LaLonde: n=2675, treated=185, control=2490
+Plug-in ATT  mean_treated[Q1-Q0]   =    1086.9
+Plug-in ATT  mean_treated[Y-Q0]    =     485.0
+AIPTW ATT (notebook)              =    1172.5 +- 1539.1
+AIPTW ATT, g<0.9 (notebook)       =    1054.1 +- 1668.3
+Bootstrapping (1000 replicates, refitting the cross-fitted Q each time)...
+plugin_Q1_minus_Q0: 1086.9, boot SE 728.6, 95% percentile CI [-81.7, 2768.1]
+plugin_Y_minus_Q0: 485.0, boot SE 809.5, 95% percentile CI [-916.8, 2148.6]
