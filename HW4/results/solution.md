@@ -6,7 +6,7 @@ Numbers for the coding parts come from `run_hw4.py` (seed 42). The raw output is
 
 ### (a) Smoking and COVID-19 severity
 
-The studies in the review mostly look at **hospitalized** patients. Being in the sample is then a collider:
+Suppose the studies look at **hospitalized** patients. Being in the sample is then a collider:
 
 ```
 Smoking ──► Hospitalized ◄── Severe COVID
@@ -16,7 +16,7 @@ Smokers are admitted more often for reasons other than COVID (COPD, heart diseas
 
 Other variables that can push in the same direction:
 
-- **Confounding by age (and survival).** Age strongly increases COVID severity. In many populations older people smoke less, partly because many have quit and partly because heavy smokers die earlier (survivor bias). Age → Severity (+) and Age → Smoking (−) gives a negative Smoking–Severity association: `Smoking ◄── Age ──► Severity`. Comorbidities and socioeconomic status can act the same way.
+- **Confounding by age (and survival).** Age strongly increases COVID severity. If older people in the study population smoke less (e.g. because many have quit, or because heavy smokers are less likely to survive to old age), then Age → Severity (+) and Age → Smoking (−) gives a negative Smoking–Severity association: `Smoking ◄── Age ──► Severity`. Comorbidities and socioeconomic status can act the same way.
 - **Measurement error in smoking status.** Smoking status is self-reported or taken from records. Patients who are very sick (sedated, intubated) cannot be asked, so they are more often recorded as "non-smoker" or "unknown". Severity then causes the *recorded* smoking variable: `Severity ──► Recorded smoking ◄── True smoking`, which biases the association downward.
 
 So the negative association does not mean smoking protects against severe COVID.
@@ -30,7 +30,7 @@ Sex ──► Department ──► Admitted
  └──────────────────────► Admitted
 ```
 
-Women applied disproportionately to departments that were very competitive (low admission rates for everyone, e.g. the humanities), while men applied more to departments with high admission rates (e.g. engineering and chemistry). Within each department women were admitted at a slightly *higher* rate, but because more of them applied where almost everyone is rejected, their aggregate rate is lower.
+Suppose women applied disproportionately to departments that were very competitive (low admission rates for everyone), while men applied more to departments with high admission rates. Within each department women were admitted at a slightly *higher* rate, but because more of them applied where almost everyone is rejected, their aggregate rate can still be lower.
 
 In DAG terms, the aggregate comparison measures the **total** effect of sex, which includes the path through department choice. The within-department comparison (conditioning on department) blocks that path and measures the **direct** effect of sex on the admissions decision, which is what a claim of discrimination *by the admissions committees* is about. That direct effect slightly favors women. (Whether the path through department choice is itself a problem, e.g. if departments popular with women are underfunded, is a separate question that this data can't answer.)
 
@@ -71,7 +71,7 @@ Same data (185 NSW treated units, 2,490 PSID controls, \(n=2{,}675\)), same conf
 
 (The notebook's propensity forest isn't seeded, so its AIPTW number moves a little from run to run.)
 
-**Comparison.** The plug-in estimate, about **$1,090**, is close to the notebook's AIPTW estimate ($1,170–1,300). Both are far from the naive −$15,205, which is badly confounded: the PSID controls are much older, more often married and earned far more before the program than the NSW participants. Both are also in the range of the experimental benchmark for this program (about $1,800 from the NSW randomized trial), and well inside each other's uncertainty.
+**Comparison.** The plug-in estimate, about **$1,090**, is close to the notebook's AIPTW estimate ($1,170–1,300). Both are far from the naive −$15,205, which is badly confounded: in this data the controls are much older (mean age 34.9 vs. 25.8), far more often married (87% vs. 19%) and earned far more before the program (mean 1975 earnings $19,063 vs. $1,532) than the treated. The two estimates are well inside each other's uncertainty.
 
 The two estimators differ in how they get there. The plug-in relies entirely on the outcome model: \(\hat Q(0,x)\) has to predict what treated units would have earned without the program, from controls that mostly look quite different from them. AIPTW starts from the same \(\hat Q(0,x)\) but adds a correction term, weighting control residuals by \(\hat g/(1-\hat g)\), so that errors in \(\hat Q\) are partly corrected using the propensity score. That makes it doubly robust and gives it a closed-form standard error. The plug-in has neither, so its bias is whatever bias \(\hat Q\) has in the region where the treated live.
 
@@ -97,7 +97,7 @@ The 95% interval is the 2.5th–97.5th percentile of the 1,000 bootstrap estimat
 **Comparison.** The bootstrap interval for the plug-in estimator, **[−$82, $2,768]**, is very similar to the notebook's interval of about [−$320, $2,920]:
 
 - It is slightly narrower (bootstrap SE 729 vs. 785–828 for AIPTW). That's expected, since the AIPTW correction term adds variance in exchange for reducing bias.
-- Both intervals contain 0, so at the 95% level neither can rule out "no effect". Both also contain the experimental benchmark of about $1,800.
+- Both intervals contain 0, so at the 95% level neither can rule out "no effect".
 
 Two caveats make the plug-in interval less trustworthy than the width suggests:
 
